@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -89,6 +91,7 @@ export type Database = {
           size_bytes: number | null
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           caption?: string | null
@@ -139,8 +142,9 @@ export type Database = {
           event_type: string
           id: string
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           business_id: string
@@ -149,7 +153,7 @@ export type Database = {
           event_type: string
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
         }
         Update: {
           actor_id?: string | null
@@ -159,7 +163,7 @@ export type Database = {
           event_type?: string
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -194,6 +198,7 @@ export type Database = {
           token_expires_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string | null
           business_id: string
@@ -248,6 +253,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_id: string
@@ -296,6 +302,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           business_id?: string | null
@@ -337,6 +344,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -365,7 +373,7 @@ export type Database = {
           case_number: number
           created_at: string
           created_by: string
-          evidence: Json
+          evidence: NonNullable<Json>
           google_reference_id: string | null
           google_removed_at: string | null
           id: string
@@ -381,6 +389,7 @@ export type Database = {
           updated_at: string
           violation_category: Database["public"]["Enums"]["violation_category"]
         }
+        ComputedFields: never
         Insert: {
           appeal_reason?: string | null
           appeal_round?: number
@@ -390,7 +399,7 @@ export type Database = {
           case_number?: number
           created_at?: string
           created_by: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           google_reference_id?: string | null
           google_removed_at?: string | null
           id?: string
@@ -415,7 +424,7 @@ export type Database = {
           case_number?: number
           created_at?: string
           created_by?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           google_reference_id?: string | null
           google_removed_at?: string | null
           id?: string
@@ -474,6 +483,7 @@ export type Database = {
           tone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -530,7 +540,7 @@ export type Database = {
       reviews: {
         Row: {
           ai_confidence: number | null
-          ai_evidence: Json
+          ai_evidence: NonNullable<Json>
           ai_explanation: string | null
           business_id: string
           created_at: string
@@ -556,9 +566,10 @@ export type Database = {
             | Database["public"]["Enums"]["violation_category"]
             | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
-          ai_evidence?: Json
+          ai_evidence?: NonNullable<Json>
           ai_explanation?: string | null
           business_id: string
           created_at?: string
@@ -586,7 +597,7 @@ export type Database = {
         }
         Update: {
           ai_confidence?: number | null
-          ai_evidence?: Json
+          ai_evidence?: NonNullable<Json>
           ai_explanation?: string | null
           business_id?: string
           created_at?: string
@@ -643,6 +654,7 @@ export type Database = {
           total_reviews: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -686,6 +698,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
